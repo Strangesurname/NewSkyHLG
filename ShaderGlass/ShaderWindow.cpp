@@ -596,8 +596,8 @@ void ShaderWindow::SaveProfile(const std::wstring& fileName)
     }
     for(const auto& pt : m_captureManager.Params())
     {
-        const auto& s = std::get(pt);
-        const auto& p = std::get(pt);
+        const auto& s = std::get<0>(pt);
+        const auto& p = std::get<1>(pt);
         if(p->currentValue != m_captureManager.GetDefaultValue(p))
         {
             outfile << "Param-" << s << "-" << p->name << " " << std::quoted(std::to_string(p->currentValue)) << std::endl;
