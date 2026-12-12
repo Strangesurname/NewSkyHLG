@@ -17,6 +17,7 @@ GNU General Public License v3.0
 #include "CropDialog.h"
 #include "HotkeyDialog.h"
 #include "Helpers.h"
+#include "ProfileSwitcher.h"
 
 class ShaderWindow
 {
@@ -81,6 +82,9 @@ private:
     std::unique_ptr<InputDialog>  m_inputDialog;
     std::unique_ptr<CropDialog>   m_cropDialog;
     std::unique_ptr<HotkeyDialog> m_hotkeyDialog;
+    ProfileSwitcher               m_profileSwitcher;
+    UINT                          m_profileNextHotkey {MAKEWORD(VK_UP, MOD_CONTROL)};
+    UINT                          m_profilePrevHotkey {MAKEWORD(VK_DOWN, MOD_CONTROL)};
     bool                          m_toggledNone;
     unsigned                      m_toggledPresetNo;
     std::vector<std::wstring>     m_recentProfiles;

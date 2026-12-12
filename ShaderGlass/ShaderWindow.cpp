@@ -117,7 +117,6 @@ bool ShaderWindow::LoadProfile(const std::wstring& fileName, bool forceStart, co
                 }
                 if(!found)
                 {
-                    // set as custom
                     try
                     {
                         float customValue = std::stof(value);
@@ -135,7 +134,6 @@ bool ShaderWindow::LoadProfile(const std::wstring& fileName, bool forceStart, co
                     }
                     catch(std::exception&)
                     {
-                        // ignored
                     }
                 }
             }
@@ -261,13 +259,11 @@ bool ShaderWindow::LoadProfile(const std::wstring& fileName, bool forceStart, co
                 }
                 catch(std::exception&)
                 {
-                    // ignored
                 }
             }
         }
         infile.close();
 
-        // try to find shader
         if(shaderPath.has_value() && !shaderPath.value().empty())
         {
             ImportShader(shaderPath.value(), paused || forceStart);
@@ -310,7 +306,6 @@ bool ShaderWindow::LoadProfile(const std::wstring& fileName, bool forceStart, co
             }
         }
 
-        // only now set IO modes to override defaults
         if(clone.has_value())
         {
             m_captureOptions.clone = clone.value();
@@ -341,7 +336,6 @@ bool ShaderWindow::LoadProfile(const std::wstring& fileName, bool forceStart, co
             }
         }
 
-        // load any parameters
         if(params.size())
         {
             m_captureManager.SetParams(params);
@@ -375,7 +369,6 @@ void ShaderWindow::SetCaptureWindow(const std::wstring& name)
     }
     if(!found)
     {
-        // try prefix match if exact match not found
         for(unsigned i = 0; i < m_captureWindows.size(); i++)
         {
             if(m_captureWindows.at(i).name.starts_with(name))
@@ -488,11 +481,9 @@ void ShaderWindow::StartImage(bool autoScale, int pixelSize)
     m_captureOptions.captureWindow = NULL;
     m_captureOptions.monitor       = NULL;
 
-    // update input checkboxes
     CheckMenuRadioItem(m_windowMenu, WM_CAPTURE_WINDOW(0), WM_CAPTURE_WINDOW(static_cast<UINT>(m_captureWindows.size())), 0, MF_BYCOMMAND);
     CheckMenuRadioItem(m_displayMenu, WM_CAPTURE_DISPLAY(0), WM_CAPTURE_DISPLAY(static_cast<UINT>(m_captureDisplays.size())), 0, MF_BYCOMMAND);
 
-    // default to solid clone
     m_captureOptions.clone = true;
     CheckMenuItem(m_modeMenu, IDM_MODE_GLASS, MF_UNCHECKED | MF_BYCOMMAND);
     CheckMenuItem(m_modeMenu, IDM_MODE_CLONE, MF_CHECKED | MF_BYCOMMAND);
@@ -503,10 +494,8 @@ void ShaderWindow::StartImage(bool autoScale, int pixelSize)
     EnableMenuItem(m_outputScaleMenu, IDM_OUTPUT_FREESCALE, MF_BYCOMMAND | MF_ENABLED);
     EnableMenuItem(m_inputMenu, ID_WINDOW_CROP, MF_BYCOMMAND | MF_ENABLED);
 
-    // if we are *switching* to file mode, default pixel size and freescale
     if(autoScale && !ScaleLocked())
     {
-        // set starting scale to fit within current window size
         RECT r;
         GetClientRect(m_mainWindow, &r);
         int defaultScale = 1;
@@ -647,7 +636,6 @@ DWORD WINAPI CompileThreadFuncProxy(LPVOID lpParam)
     return 0;
 }
 
-// shader compiler needs to reuse thread
 void ShaderWindow::CompileThreadFunc()
 {
     const ShaderCache& cache = m_captureManager.Cache();
@@ -721,7 +709,7 @@ bool ShaderWindow::ImportShader(const std::wstring& fileName, bool forceStart)
                      rcOwner.left + (rc.right / 2),
                      rcOwner.top + max(0, (rc.bottom / 2)),
                      0,
-                     0, // Ignores size arguments.
+                     0,
                      SWP_NOSIZE);
 
         ShowWindow(m_compileWindow, SW_SHOW);
@@ -782,10 +770,6 @@ BOOL CALLBACK ShaderWindow::EnumWindowsProc(_In_ HWND hwnd, _In_ LPARAM lParam)
             TITLEBARINFO ti;
             ti.cbSize = sizeof(ti);
             GetTitleBarInfo(hwnd, &ti);
-
-            // commented out to find Kodi window
-            /*if(ti.rgstate[0] & STATE_SYSTEM_INVISIBLE)
-                return true;*/
 
             if(GetWindowLong(hwnd, GWL_EXSTYLE) & WS_EX_TOOLWINDOW)
                 return true;
@@ -927,6 +911,13 @@ void ShaderWindow::BuildProgramMenu()
     LoadRecentProfiles();
 
     m_hotkeysMenu  = GetSubMenu(m_programMenu, 3);
+    if(m_hotkeysMenu)
+    {
+        std::wstring nextLabel = L"Profile Next Key\t" + ProfileSwitcher::FormatHotkeyLabel(m_profileNextHotkey);
+        std::wstring prevLabel = L"Profile Previous Key\t" + ProfileSwitcher::FormatHotkeyLabel(m_profilePrevHotkey);
+        AppendMenuW(m_hotkeysMenu, MF_STRING, ID_GLOBALHOTKEYS_PROFILE_NEXT, nextLabel.c_str());
+        AppendMenuW(m_hotkeysMenu, MF_STRING, ID_GLOBALHOTKEYS_PROFILE_PREV, prevLabel.c_str());
+    }
     m_gpuMenu      = GetSubMenu(m_programMenu, 8);
     m_advancedMenu = GetSubMenu(m_programMenu, 11);
     if(!HasCaptureAPI())
@@ -952,7 +943,6 @@ void ShaderWindow::BuildInputMenu()
     AppendMenu(m_pixelSizeMenu, MF_STRING, IDM_PIXELSIZE_DPI, convertCharArrayToLPCWSTR(dpiMenu));
     if(systemDpi == USER_DEFAULT_SCREEN_DPI)
     {
-        // no scaling can be applied
         m_dpiScale = 1.0f;
         EnableMenuItem(m_pixelSizeMenu, IDM_PIXELSIZE_DPI, MF_BYCOMMAND | MF_DISABLED | MF_GRAYED);
     }
@@ -1000,7 +990,6 @@ void ShaderWindow::BuildOutputMenu()
 
 void ShaderWindow::BuildShaderMenu()
 {
-    // now deferred to BrowserWindow
     m_numPresets = (unsigned int)m_captureManager.Presets().size();
     if(m_numPresets >= MAX_SHADERS)
         throw std::runtime_error("Too many shaders!");
@@ -1052,7 +1041,6 @@ ATOM ShaderWindow::MyRegisterClass(HINSTANCE hInstance)
     wcex.lpszMenuName  = MAKEINTRESOURCEW(IDC_SHADERGLASS);
     wcex.lpszClassName = m_windowClass;
     wcex.hIconSm       = LoadIcon(wcex.hInstance, MAKEINTRESOURCE(IDI_SMALL));
-    //wcex.hCursor = NULL;
 
     return RegisterClassExW(&wcex);
 }
@@ -1108,14 +1096,12 @@ void ShaderWindow::GetStartingPosition(int& x, int& y, int& w, int& h)
         br.y = y + h - 8;
         if(MonitorFromPoint(tl, MONITOR_DEFAULTTONULL) == NULL && MonitorFromPoint(br, MONITOR_DEFAULTTONULL) == NULL)
         {
-            // off-screen start?
             w = 0;
             h = 0;
         }
     }
     if(w <= 0 || h <= 0)
     {
-        // defaults
         x = CW_USEDEFAULT;
         y = CW_USEDEFAULT;
         w = 960;
@@ -1193,7 +1179,6 @@ void ShaderWindow::AdjustWindowSize(HWND hWnd)
     if(m_isBorderless)
         return;
 
-    // resize client area to captured window/file x scale
     if(m_captureManager.IsActive() && !m_captureOptions.freeScale &&
        ((m_captureOptions.captureWindow && m_captureOptions.clone) || !m_captureOptions.imageFile.empty() || m_captureOptions.deviceFormatNo))
     {
@@ -1250,7 +1235,7 @@ void ShaderWindow::AdjustWindowSize(HWND hWnd)
             if(dpi != m_dpi)
             {
                 m_dpi = dpi;
-                return; // avoid infinite loop of resize/reposition during DPI change
+                return;
             }
             LONG extStyle = GetWindowLong(m_mainWindow, GWL_EXSTYLE);
             AdjustWindowRectExForDpi(&r, GetWindowLong(hWnd, GWL_STYLE), GetMenu(hWnd) != 0, extStyle, dpi);
@@ -1281,7 +1266,7 @@ void ShaderWindow::AdjustWindowSize(HWND hWnd)
                 if(dpi != m_dpi)
                 {
                     m_dpi = dpi;
-                    return; // avoid infinite loop of resize/reposition during DPI change
+                    return;
                 }
                 LONG extStyle = GetWindowLong(m_mainWindow, GWL_EXSTYLE);
                 AdjustWindowRectExForDpi(&clientRect, GetWindowLong(hWnd, GWL_STYLE), GetMenu(hWnd) != 0, extStyle, dpi);
@@ -1302,7 +1287,6 @@ void ShaderWindow::AdjustWindowSize(HWND hWnd)
 
 void ShaderWindow::UpdateWindowState()
 {
-    // always topmost when processing
     if(m_captureManager.IsActive() && !m_inDialog && !m_captureManager.WaitingOnFirstFrame())
         SetWindowPos(m_mainWindow, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
     else
@@ -1310,24 +1294,19 @@ void ShaderWindow::UpdateWindowState()
 
     LONG cur_style = GetWindowLong(m_mainWindow, GWL_EXSTYLE);
     if(m_captureManager.IsActive() && m_captureOptions.transparent)
-        // active desktop glass mode - layered/transparent window
         SetWindowLong(m_mainWindow, GWL_EXSTYLE, cur_style | WS_EX_LAYERED);
     else
-        // clone or normal window
         SetWindowLong(m_mainWindow, GWL_EXSTYLE, cur_style & ~WS_EX_LAYERED);
 
     if(HasCaptureAPI())
     {
         if(m_captureManager.IsActive() && !m_captureOptions.clone && !m_captureOptions.captureWindow)
-        // desktop glass - exclude from capture
         {
             SetWindowDisplayAffinity(m_mainWindow, WDA_EXCLUDEFROMCAPTURE);
-            //SetWindowDisplayAffinity(m_paramsWindow, WDA_EXCLUDEFROMCAPTURE);
         }
         else
         {
             SetWindowDisplayAffinity(m_mainWindow, WDA_NONE);
-            //SetWindowDisplayAffinity(m_paramsWindow, WDA_NONE);
         }
     }
 
@@ -1338,7 +1317,6 @@ void ShaderWindow::UpdateWindowState()
 
 void ShaderWindow::UpdateTitle()
 {
-    // update title
     if(m_captureManager.IsActive())
     {
         const auto& pixelSize   = pixelSizes.at(WM_PIXEL_SIZE(m_selectedPixelSize));
@@ -1454,7 +1432,7 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
                                  rcOwner.right - (rcDlg.right - rcDlg.left),
                                  rcOwner.top + max(0, (rc.bottom / 2)),
                                  0,
-                                 0, // Ignores size arguments.
+                                 0,
                                  SWP_NOSIZE))
                 {
                     int x = 4;
@@ -1481,7 +1459,7 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
                              rcOwner.left + (rc.right / 2),
                              rcOwner.top + max(0, (rc.bottom / 2)),
                              0,
-                             0, // Ignores size arguments.
+                             0,
                              SWP_NOSIZE);
                 m_paramsPositioned = true;
             }
@@ -1633,12 +1611,12 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
         case IDM_PIXELSIZE_DPI:
             if(m_captureOptions.dpiScale == m_dpiScale)
             {
-                m_captureOptions.dpiScale = 1.0f; // disable DPI scaling
+                m_captureOptions.dpiScale = 1.0f;
                 CheckMenuItem(m_pixelSizeMenu, IDM_PIXELSIZE_DPI, MF_UNCHECKED | MF_BYCOMMAND);
             }
             else
             {
-                m_captureOptions.dpiScale = m_dpiScale; // enable DPI scaling
+                m_captureOptions.dpiScale = m_dpiScale;
                 CheckMenuItem(m_pixelSizeMenu, IDM_PIXELSIZE_DPI, MF_CHECKED | MF_BYCOMMAND);
             }
             m_captureManager.UpdatePixelSize();
@@ -1789,35 +1767,6 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
         case ID_WINDOW_CROP:
             CropWindow();
             break;
-        /*case IDM_DISPLAY_ALLDISPLAYS:
-            CheckMenuRadioItem(
-                m_windowMenu, WM_CAPTURE_WINDOW(0), WM_CAPTURE_WINDOW(static_cast<UINT>(m_captureWindows.size())), 0, MF_BYCOMMAND);
-            CheckMenuItem(m_displayMenu, IDM_DISPLAY_ALLDISPLAYS, MF_CHECKED | MF_BYCOMMAND);
-            m_captureOptions.captureWindow = NULL;
-            if(Is1903())
-            {
-                // switch to clone mode
-                m_captureOptions.monitor     = MonitorFromWindow(hWnd, MONITOR_DEFAULTTOPRIMARY);
-                m_captureOptions.clone       = true;
-                m_captureOptions.transparent = false;
-                CheckMenuItem(m_modeMenu, IDM_MODE_GLASS, MF_UNCHECKED | MF_BYCOMMAND);
-                CheckMenuItem(m_modeMenu, IDM_MODE_CLONE, MF_CHECKED | MF_BYCOMMAND);
-                CheckMenuItem(m_outputWindowMenu, IDM_WINDOW_TRANSPARENT, MF_UNCHECKED | MF_BYCOMMAND);
-                CheckMenuItem(m_outputWindowMenu, IDM_WINDOW_SOLID, MF_CHECKED | MF_BYCOMMAND);
-            }
-            else
-            {
-                // switch to glass mode
-                m_captureOptions.clone       = false;
-                m_captureOptions.transparent = true;
-                CheckMenuItem(m_modeMenu, IDM_MODE_GLASS, MF_CHECKED | MF_BYCOMMAND);
-                CheckMenuItem(m_modeMenu, IDM_MODE_CLONE, MF_UNCHECKED | MF_BYCOMMAND);
-                CheckMenuItem(m_outputWindowMenu, IDM_WINDOW_TRANSPARENT, MF_CHECKED | MF_BYCOMMAND);
-                CheckMenuItem(m_outputWindowMenu, IDM_WINDOW_SOLID, MF_UNCHECKED | MF_BYCOMMAND);
-            }
-            m_captureManager.UpdateInput();
-            UpdateWindowState();
-            break;*/
         case IDM_STOP:
             SetTimer(m_mainWindow, IDM_STOP, MENU_FADE_DELAY, NULL);
             break;
@@ -1831,6 +1780,7 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
             SaveProfile();
             break;
         case IDM_EXIT:
+            m_profileSwitcher.Shutdown();
             m_captureManager.StopSession();
             DestroyWindow(hWnd);
             break;
@@ -1839,7 +1789,7 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
             break;
         case ID_QUICK_TOGGLE: {
             bool isChecked = GetMenuState(m_shaderMenu, ID_QUICK_TOGGLE, MF_BYCOMMAND) & MF_CHECKED;
-            if(lParam == 1 || (lParam == 0 && isChecked)) // down/disable
+            if(lParam == 1 || (lParam == 0 && isChecked))
             {
                 if(!m_toggledNone)
                 {
@@ -1850,7 +1800,7 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
                     CheckMenuItem(m_shaderMenu, ID_QUICK_TOGGLE, MF_UNCHECKED | MF_BYCOMMAND);
                 }
             }
-            else if(lParam == 2 || (lParam == 0 && !isChecked)) // up/enable
+            else if(lParam == 2 || (lParam == 0 && !isChecked))
             {
                 if(m_toggledNone)
                 {
@@ -1866,7 +1816,7 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
             if(GetMenuState(m_frameSkipMenu, ID_FPS_REMEMBERFPS, MF_BYCOMMAND) & MF_CHECKED)
             {
                 CheckMenuItem(m_frameSkipMenu, ID_FPS_REMEMBERFPS, MF_UNCHECKED);
-                SaveRememberFPS(-1); // forget
+                SaveRememberFPS(-1);
             }
             else
             {
@@ -1889,6 +1839,29 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
         case ID_HELP_FREQUENTLYASKEDQUESTIONS:
             ShellExecute(0, 0, L"https://github.com/mausimus/ShaderGlass/blob/master/FAQ.md", 0, 0, SW_SHOW);
             break;
+        case ID_GLOBALHOTKEYS_PROFILE_NEXT:
+        case ID_GLOBALHOTKEYS_PROFILE_PREV: {
+            bool isNext = (wmId == ID_GLOBALHOTKEYS_PROFILE_NEXT);
+            auto globalState = GetHotkeyState();
+            if(globalState)
+            {
+                UnregisterHotkeys();
+            }
+            StartDialog();
+            UINT& targetKey = isNext ? m_profileNextHotkey : m_profilePrevHotkey;
+            if(m_profileSwitcher.ConfigureHotkey(hWnd, m_instance, isNext, targetKey))
+            {
+                SaveRegistryInt(isNext ? L"ProfileNextHotkey" : L"ProfilePrevHotkey", static_cast<int>(targetKey));
+                std::wstring label = (isNext ? L"Profile Next Key\t" : L"Profile Previous Key\t") + ProfileSwitcher::FormatHotkeyLabel(targetKey);
+                ModifyMenuW(m_hotkeysMenu, wmId, MF_BYCOMMAND | MF_STRING, wmId, label.c_str());
+            }
+            EndDialog();
+            if(globalState)
+            {
+                RegisterHotkeys();
+            }
+        }
+        break;
         case ID_GLOBALHOTKEYS_FULLSCREEN:
         case ID_GLOBALHOTKEYS_SCREENSHOT:
         case ID_GLOBALHOTKEYS_PAUSE:
@@ -2029,7 +2002,6 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
                     m_captureOptions.freeScale   = false;
                     if(m_captureOptions.aspectRatio == 0)
                     {
-                        // don't allow stretch if we have scale set
                         m_captureOptions.aspectRatio = 1;
                         CheckMenuRadioItem(m_aspectRatioMenu, 0, static_cast<UINT>(aspectRatios.size()), 0, MF_BYPOSITION);
                     }
@@ -2044,7 +2016,6 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
                     {
                         if(lParam != 0)
                         {
-                            // loading profile?
                             aspectRatio->second.r = lParam / (float)CUSTOM_PARAM_SCALE;
                         }
                         else
@@ -2055,7 +2026,7 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
                             if(std::isnan(customInput))
                                 break;
 
-                            aspectRatio->second.r = customInput; // store new ratio in menu item
+                            aspectRatio->second.r = customInput;
                         }
                     }
 
@@ -2064,7 +2035,6 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
                     m_captureOptions.aspectRatio = aspectRatio->second.r;
                     if(m_captureOptions.aspectRatio == 0)
                     {
-                        // use freescale if we want stretch
                         CheckMenuRadioItem(m_outputScaleMenu, WM_OUTPUT_SCALE(0), WM_OUTPUT_SCALE(static_cast<UINT>(outputScales.size() - 1)), 0, MF_BYCOMMAND);
                         CheckMenuItem(m_outputScaleMenu, IDM_OUTPUT_FREESCALE, MF_CHECKED | MF_BYCOMMAND);
                         m_captureOptions.freeScale = true;
@@ -2154,6 +2124,12 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
     case WM_HOTKEY: {
         switch(wParam)
         {
+        case ID_GLOBALHOTKEYS_PROFILE_NEXT:
+            m_profileSwitcher.SwitchNext();
+            break;
+        case ID_GLOBALHOTKEYS_PROFILE_PREV:
+            m_profileSwitcher.SwitchPrevious();
+            break;
         case ID_GLOBALHOTKEYS_FULLSCREEN:
             ToggleBorderless(hWnd);
             break;
@@ -2180,6 +2156,16 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
         break;
     }
     case WM_KEYDOWN:
+        if((GetKeyState(VK_CONTROL) & 0x8000) && wParam == VK_UP)
+        {
+            m_profileSwitcher.SwitchNext();
+            return 0;
+        }
+        if((GetKeyState(VK_CONTROL) & 0x8000) && wParam == VK_DOWN)
+        {
+            m_profileSwitcher.SwitchPrevious();
+            return 0;
+        }
         if(wParam == VK_TAB)
         {
             SendMessage(hWnd, WM_COMMAND, ID_QUICK_TOGGLE, 1);
@@ -2213,23 +2199,24 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
             }
             break;
         }
-        //SendMessage(hWnd, WM_PRINT, (WPARAM)NULL, PRF_NONCLIENT); -- not sure what bug this was
         AdjustWindowSize(hWnd);
+        m_profileSwitcher.OnResize(hWnd);
         return 0;
     }
+    case WM_MOVE:
+        m_profileSwitcher.OnResize(hWnd);
+        break;
     case WM_USER_FIRST_FRAME:
         AdjustWindowSize(hWnd);
         SetFreeScale();
         return 0;
     case WM_ERASEBKGND:
     case WM_SIZING: {
-        // prevent flicker
         return 0;
     }
     case WM_LBUTTONDOWN: {
         if(m_captureManager.IsActive() && m_captureOptions.captureWindow)
         {
-            // if we click in our client area, active the captured window
             SetForegroundWindow(m_captureOptions.captureWindow);
         }
         break;
@@ -2269,7 +2256,6 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
                     if(p.x >= 0 && p.x < r.right && p.y >= 0 && p.y < r.bottom)
                     {
                         SetTransparent(true);
-                        // TODO: check if mouse over parameters or browser window while they are visible? or is focus enough
                         auto focusedWindow = GetForegroundWindow();
                         if(!m_inMenu && !m_inDialog && focusedWindow != m_browserWindow && focusedWindow != m_paramsWindow)
                             m_captureManager.HideCursor();
@@ -2281,12 +2267,10 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
                         GetWindowRect(hWnd, &r);
                         if(cx >= r.left && cx < r.right && cy >= r.top && cy < r.bottom)
                         {
-                            // we are in border/menus, make sure we can interact
                             SetTransparent(false);
                         }
                         else
                         {
-                            // prevent other windows assuming they are occluded
                             SetTransparent(true);
                         }
 
@@ -2311,6 +2295,11 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
     }
     break;
     case WM_TIMER:
+        if(wParam == 9001)
+        {
+            m_profileSwitcher.OnTimer(wParam);
+            return 0;
+        }
         switch(wParam)
         {
         case IDM_STOP:
@@ -2328,6 +2317,7 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
         }
         break;
     case WM_DESTROY:
+        m_profileSwitcher.Shutdown();
         m_captureManager.Exit();
         SaveStartingPosition();
         PostQuitMessage(0);
@@ -2483,6 +2473,8 @@ bool ShaderWindow::Create(_In_ HINSTANCE hInstance, _In_ int nCmdShow)
     m_programMenu = GetSubMenu(m_mainMenu, 0);
     m_shaderMenu  = GetSubMenu(m_mainMenu, 3);
     m_helpMenu    = GetSubMenu(m_mainMenu, 4);
+    m_profileNextHotkey = static_cast<UINT>(GetRegistryInt(L"ProfileNextHotkey", static_cast<int>(MAKEWORD(VK_UP, MOD_CONTROL))));
+    m_profilePrevHotkey = static_cast<UINT>(GetRegistryInt(L"ProfilePrevHotkey", static_cast<int>(MAKEWORD(VK_DOWN, MOD_CONTROL))));
     BuildProgramMenu();
     BuildInputMenu();
     BuildOutputMenu();
@@ -2590,7 +2582,6 @@ bool ShaderWindow::Create(_In_ HINSTANCE hInstance, _In_ int nCmdShow)
 
     if(!LoadDefault())
     {
-        // set defaults
         SendMessage(m_mainWindow, WM_COMMAND, WM_PIXEL_SIZE(3), 0);
         SendMessage(m_mainWindow, WM_COMMAND, WM_ASPECT_RATIO(0), 0);
         auto defaultNo = m_captureManager.FindByName(defaultPreset);
@@ -2617,7 +2608,6 @@ bool ShaderWindow::Create(_In_ HINSTANCE hInstance, _In_ int nCmdShow)
             if(HasCaptureLib())
             {
                 ScanWindows();
-                //SendMessage(m_mainWindow, WM_COMMAND, WM_CAPTURE_WINDOW(0), 0);
             }
             else
             {
@@ -2625,6 +2615,11 @@ bool ShaderWindow::Create(_In_ HINSTANCE hInstance, _In_ int nCmdShow)
             }
         }
     }
+
+    m_profileSwitcher.Initialize(m_mainWindow, m_instance, [this](const std::wstring& path) -> bool {
+        return LoadProfile(path);
+    });
+
     return TRUE;
 }
 
@@ -2783,7 +2778,6 @@ void ShaderWindow::LoadRecentProfiles()
         RegCloseKey(hKey);
     }
 
-    // update menu
     for(UINT i = 0; i < MAX_RECENT_PROFILES; i++)
     {
         RemoveMenu(m_recentMenu, WM_RECENT_PROFILE(i), MF_BYCOMMAND);
@@ -2806,38 +2800,33 @@ void ShaderWindow::SaveRecentProfiles()
             auto value = std::to_wstring(p);
             if(p < m_recentProfiles.size())
             {
-                // update value
                 const auto& path = m_recentProfiles.at(p);
                 RegSetValueEx(hkey, value.data(), 0, REG_SZ, (PBYTE)path.data(), (int)path.size() * sizeof(wchar_t));
             }
             else
             {
-                // blank
                 RegSetValueEx(hkey, value.data(), 0, REG_SZ, (PBYTE)TEXT(""), sizeof(wchar_t));
             }
         }
         RegCloseKey(hkey);
     }
 
-    LoadRecentProfiles(); // rebuild menu
+    LoadRecentProfiles();
 }
 
 void ShaderWindow::AddRecentProfile(const std::wstring& path)
 {
-    if(path.find(L":") == std::wstring::npos || path == GetDefaultPath()) // don't store relative paths
+    if(path.find(L":") == std::wstring::npos || path == GetDefaultPath())
         return;
 
     auto existingPos = std::find(m_recentProfiles.begin(), m_recentProfiles.end(), path);
     if(existingPos != m_recentProfiles.end())
     {
-        // already first one
         if(*m_recentProfiles.begin() == path)
             return;
 
-        // remove from the middle
         m_recentProfiles.erase(existingPos);
     }
-    // add to front
     m_recentProfiles.insert(m_recentProfiles.begin(), path);
     if(m_recentProfiles.size() > MAX_RECENT_PROFILES)
     {
@@ -2878,7 +2867,6 @@ void ShaderWindow::LoadRecentImports()
         RegCloseKey(hKey);
     }
 
-    // update menu
     for(UINT i = 0; i < MAX_RECENT_IMPORTS; i++)
     {
         RemoveMenu(m_importsMenu, WM_RECENT_IMPORT(i), MF_BYCOMMAND);
@@ -2901,38 +2889,33 @@ void ShaderWindow::SaveRecentImports()
             auto value = std::to_wstring(p);
             if(p < m_recentImports.size())
             {
-                // update value
                 const auto& path = m_recentImports.at(p);
                 RegSetValueEx(hkey, value.data(), 0, REG_SZ, (PBYTE)path.data(), (int)path.size() * sizeof(wchar_t));
             }
             else
             {
-                // blank
                 RegSetValueEx(hkey, value.data(), 0, REG_SZ, (PBYTE)TEXT(""), sizeof(wchar_t));
             }
         }
         RegCloseKey(hkey);
     }
 
-    LoadRecentImports(); // rebuild menu
+    LoadRecentImports();
 }
 
 void ShaderWindow::AddRecentImport(const std::wstring& path)
 {
-    if(path.find(L":") == std::wstring::npos) // don't store relative paths
+    if(path.find(L":") == std::wstring::npos)
         return;
 
     auto existingPos = std::find(m_recentImports.begin(), m_recentImports.end(), path);
     if(existingPos != m_recentImports.end())
     {
-        // already first one
         if(*m_recentImports.begin() == path)
             return;
 
-        // remove from the middle
         m_recentImports.erase(existingPos);
     }
-    // add to front
     m_recentImports.insert(m_recentImports.begin(), path);
     if(m_recentImports.size() > MAX_RECENT_IMPORTS)
     {
@@ -3073,6 +3056,13 @@ void ShaderWindow::UpdateHotkeys(bool globalHotkeys)
         hk.second.currentKey = GetRegistryInt(hk.second.name, hk.second.defaultKey);
         UpdateHotkey(hk.second, globalHotkeys);
     }
+    if(m_hotkeysMenu)
+    {
+        std::wstring nextLabel = L"Profile Next Key\t" + (globalHotkeys ? ProfileSwitcher::FormatHotkeyLabel(m_profileNextHotkey) : L"Ctrl+Up Arrow");
+        std::wstring prevLabel = L"Profile Previous Key\t" + (globalHotkeys ? ProfileSwitcher::FormatHotkeyLabel(m_profilePrevHotkey) : L"Ctrl+Down Arrow");
+        ModifyMenuW(m_hotkeysMenu, ID_GLOBALHOTKEYS_PROFILE_NEXT, MF_BYCOMMAND | MF_STRING, ID_GLOBALHOTKEYS_PROFILE_NEXT, nextLabel.c_str());
+        ModifyMenuW(m_hotkeysMenu, ID_GLOBALHOTKEYS_PROFILE_PREV, MF_BYCOMMAND | MF_STRING, ID_GLOBALHOTKEYS_PROFILE_PREV, prevLabel.c_str());
+    }
 }
 
 void ShaderWindow::RegisterHotkeys()
@@ -3082,6 +3072,14 @@ void ShaderWindow::RegisterHotkeys()
         if(hk.second.currentKey)
             RegisterHotKey(m_mainWindow, hk.first, HIBYTE(hk.second.currentKey), LOBYTE(hk.second.currentKey));
     }
+    if(m_profileNextHotkey)
+    {
+        RegisterHotKey(m_mainWindow, ID_GLOBALHOTKEYS_PROFILE_NEXT, HIBYTE(m_profileNextHotkey), LOBYTE(m_profileNextHotkey));
+    }
+    if(m_profilePrevHotkey)
+    {
+        RegisterHotKey(m_mainWindow, ID_GLOBALHOTKEYS_PROFILE_PREV, HIBYTE(m_profilePrevHotkey), LOBYTE(m_profilePrevHotkey));
+    }
 }
 
 void ShaderWindow::UnregisterHotkeys()
@@ -3090,6 +3088,8 @@ void ShaderWindow::UnregisterHotkeys()
     {
         UnregisterHotKey(m_mainWindow, hk.first);
     }
+    UnregisterHotKey(m_mainWindow, ID_GLOBALHOTKEYS_PROFILE_NEXT);
+    UnregisterHotKey(m_mainWindow, ID_GLOBALHOTKEYS_PROFILE_PREV);
 }
 
 void ShaderWindow::Start(_In_ LPWSTR lpCmdLine, HWND paramsWindow, HWND browserWindow, HWND compileWindow)
@@ -3148,7 +3148,6 @@ void ShaderWindow::Start(_In_ LPWSTR lpCmdLine, HWND paramsWindow, HWND browserW
                                 monitorRect = *orderedDisplays.begin();
                             else
                             {
-                                // sort left to right, top to bottom
                                 std::sort(orderedDisplays.begin(), orderedDisplays.end(), [](const RECT& a, const RECT& b) {
                                     if(a.left == b.left)
                                         return a.top < b.top;
