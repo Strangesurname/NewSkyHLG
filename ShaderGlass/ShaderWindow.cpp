@@ -1854,6 +1854,7 @@ LRESULT CALLBACK ShaderWindow::WndProc(HWND hWnd, UINT message, WPARAM wParam, L
                 SaveRegistryInt(isNext ? L"ProfileNextHotkey" : L"ProfilePrevHotkey", static_cast<int>(targetKey));
                 std::wstring label = (isNext ? L"Profile Next Key\t" : L"Profile Previous Key\t") + ProfileSwitcher::FormatHotkeyLabel(targetKey);
                 ModifyMenuW(m_hotkeysMenu, wmId, MF_BYCOMMAND | MF_STRING, wmId, label.c_str());
+                DrawMenuBar(hWnd);
             }
             EndDialog();
             if(globalState)

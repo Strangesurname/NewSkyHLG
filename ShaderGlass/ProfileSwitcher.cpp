@@ -233,17 +233,23 @@ bool ProfileSwitcher::SwitchNext()
         return false;
     }
 
+    int lastPos = static_cast<int>(m_profiles.size()) - 1;
     int targetPos = -1;
+
     if(m_currentProfilePos < 0)
     {
         targetPos = 0;
+    }
+    else if(m_currentProfilePos >= lastPos)
+    {
+        return false;
     }
     else
     {
         int currNum = m_profiles[m_currentProfilePos].indexNumber;
         int desiredNum = currNum + 1;
 
-        for(int i = m_currentProfilePos + 1; i < static_cast<int>(m_profiles.size()); ++i)
+        for(int i = m_currentProfilePos + 1; i <= lastPos; ++i)
         {
             if(m_profiles[i].indexNumber >= desiredNum)
             {
@@ -253,18 +259,13 @@ bool ProfileSwitcher::SwitchNext()
         }
         if(targetPos == -1)
         {
-            targetPos = FindClosestIndex(desiredNum, 1, m_currentProfilePos);
-        }
-        if(targetPos == -1)
-        {
-            targetPos = 0;
+            targetPos = m_currentProfilePos + 1;
         }
     }
 
-    if(targetPos == m_currentProfilePos && m_profiles.size() == 1)
+    if(targetPos == m_currentProfilePos)
     {
-        StartOverlayAnimation(1);
-        return true;
+        return false;
     }
 
     m_currentProfilePos = targetPos;
@@ -286,9 +287,14 @@ bool ProfileSwitcher::SwitchPrevious()
     }
 
     int targetPos = -1;
+
     if(m_currentProfilePos < 0)
     {
-        targetPos = static_cast<int>(m_profiles.size()) - 1;
+        targetPos = 0;
+    }
+    else if(m_currentProfilePos <= 0)
+    {
+        return false;
     }
     else
     {
@@ -305,18 +311,13 @@ bool ProfileSwitcher::SwitchPrevious()
         }
         if(targetPos == -1)
         {
-            targetPos = FindClosestIndex(desiredNum, -1, m_currentProfilePos);
-        }
-        if(targetPos == -1)
-        {
-            targetPos = static_cast<int>(m_profiles.size()) - 1;
+            targetPos = m_currentProfilePos - 1;
         }
     }
 
-    if(targetPos == m_currentProfilePos && m_profiles.size() == 1)
+    if(targetPos == m_currentProfilePos)
     {
-        StartOverlayAnimation(-1);
-        return true;
+        return false;
     }
 
     m_currentProfilePos = targetPos;
@@ -347,18 +348,10 @@ void ProfileSwitcher::BuildSnapshot(int centerPos, DisplaySlotSnapshot& outSnap)
     {
         outSnap.aboveText = m_profiles[centerPos + 1].displayName;
     }
-    else if(count > 1)
-    {
-        outSnap.aboveText = m_profiles[0].displayName;
-    }
 
     if(centerPos - 1 >= 0)
     {
         outSnap.belowText = m_profiles[centerPos - 1].displayName;
-    }
-    else if(count > 1)
-    {
-        outSnap.belowText = m_profiles[count - 1].displayName;
     }
 }
 
@@ -765,9 +758,9 @@ INT_PTR CALLBACK ProfileSwitcher::HotkeyCaptureDlgProc(HWND hDlg, UINT msg, WPAR
         }
 
         BYTE mods = 0;
-        if(GetKeyState(VK_CONTROL) & 0x8000) mods |= MOD_CONTROL;
-        if(GetKeyState(VK_MENU) & 0x8000) mods |= MOD_ALT;
-        if(GetKeyState(VK_SHIFT) & 0x8000) mods |= MOD_SHIFT;
+        if(GetAsyncKeyState(VK_CONTROL) & 0x8000) mods |= MOD_CONTROL;
+        if(GetAsyncKeyState(VK_MENU) & 0x8000) mods |= MOD_ALT;
+        if(GetAsyncKeyState(VK_SHIFT) & 0x8000) mods |= MOD_SHIFT;
 
         if(data)
         {
