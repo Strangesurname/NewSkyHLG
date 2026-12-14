@@ -17,6 +17,28 @@ static WORD    nhk;
 
 HotkeyDialog::HotkeyDialog(HINSTANCE hInstance, HWND mainWindow) : m_instance(hInstance), m_mainWindow(mainWindow) { }
 
+static bool IsExtendedKey(BYTE vk)
+{
+    switch(vk)
+    {
+    case VK_PRIOR:
+    case VK_NEXT:
+    case VK_END:
+    case VK_HOME:
+    case VK_LEFT:
+    case VK_UP:
+    case VK_RIGHT:
+    case VK_DOWN:
+    case VK_INSERT:
+    case VK_DELETE:
+    case VK_NUMLOCK:
+    case VK_DIVIDE:
+        return true;
+    default:
+        return false;
+    }
+}
+
 static INT_PTR CALLBACK InputProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 {
     switch(message)
@@ -58,6 +80,8 @@ WORD HotkeyDialog::GetHotkey(const wchar_t* name, WORD hk)
         hkMod |= HOTKEYF_CONTROL;
     if(mod & MOD_SHIFT)
         hkMod |= HOTKEYF_SHIFT;
+    if(IsExtendedKey(vk))
+        hkMod |= HOTKEYF_EXT;
     nhk = MAKEWORD(vk, hkMod);
 
     labelText = name;
@@ -99,9 +123,12 @@ std::wstring HotkeyDialog::GetKeyString(WORD hk)
                 wcscat_s(keyString, 30, L"Alt+");
         }
         auto    sc = MapVirtualKey(vk, MAPVK_VK_TO_VSC);
+        LONG    lParam = sc << 16;
+        if(IsExtendedKey(vk))
+            lParam |= (1 << 24);
         wchar_t wvk[10];
         wvk[0] = 0;
-        GetKeyNameText(sc << 16, wvk, 10);
+        GetKeyNameText(lParam, wvk, 10);
         wcscat_s(keyString, 30, wvk);
     }
 
