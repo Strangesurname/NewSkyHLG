@@ -26,7 +26,7 @@ Overlay for running GPU shaders on top of Windows desktop.
 
 The Darker window higlight the mod being used (Full, borderlesswindow screen can be toggled with Ctrl+Shift+g).
 
-![screenshot](images/NewSkyHLG.png)
+![screenshot](images/ExampleHLG.png)
 
 ### Download
 
