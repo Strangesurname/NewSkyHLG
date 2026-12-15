@@ -9,10 +9,13 @@ Overlay for running GPU shaders on top of Windows desktop.
 ### New Features
 
 * while by default ShaderGlass applies shader effects on top of desktop, a new profile switching feature is added for easy management along your games an apps for any profile as long they are in the bundled Profiles folder and follows the numeral sequence and by a dot.
-* custom shaders for any, or if needed, eligible games (see [Nexusmods](https://www.nexusmods.com/profile/Strangesurname) for tailored profiles) supporting wide gamut screens (but not for that content at the same time) and with the main intention of incorpore HLG (a form of HDR) for games (I know what you are thinking, but as a filmmaker I encourage not to use it with some movies that instead of using tech, hide it, after all wen we close our eyes it would not be dark if it wasn't and this mod aims to value the eyelid purpose) since they have widely adopted the PQ HDR instead which not only demands a compatible screen but it have a misconception as fundament: even when we would measure the intensity of a light it have in nature a density conditioned by the distance to the sun, that a screen would never reach making our eyes stare at a bright-dark light it doesn't discard as naturally would, so staring instead to a brighter image which otherwise mimic that disposal enabling not so bright light to compare (and I mean that not seeing is still what makes nicer things stand up).
+* custom shaders for any, or if needed, eligible games (see [Nexusmods](https://www.nexusmods.com/profile/Strangesurname) for tailored profiles) supporting wide gamut screens (but not for that content at the same time) and with the main intention of incorpore HLG (a form of HDR) for games (I know what you are thinking, but as a filmmaker I encourage not to use it with some movies that instead of using tech, hide it, after all wen we close our eyes it would not be dark if it wasn't and this mod aims to value the eyelid purpose) since they have widely adopted the PQ HDR instead which not only demands a compatible screen but it have a misconception as fundament: even when we would measure the intensity of a light it have in nature a density conditioned by the distance to the sun and the surrounding, that a screen would never reach (this is because the amount of light is not the source of light, which would have an amount instead by being the source: an inteligible image is not a real one, and a real one may be intelligible, so the confusion indeed not the disability to understand the world, but the understanding that otherwise would be nothing, and that we would only see if we look further) making our eyes stare at a bright-dark light it doesn't discard as naturally would, so staring instead to a brighter image which otherwise mimic that disposal enabling not so bright light to compare (and I mean that not seeing is still what makes nicer things stand up).
 
 ### Practical Advise
 
+
+* First of all, max out your screen's brightness or it would not work as intended, a VA monitor is recommended (oled would be better and CRT would be great) and around 300cd/m2; also avoid setting contrast in other than the most equilibrated (in hardware keep it high enough to not crush the very light grays into white), often the default setting except you know what you are doing.
+* "widegamut" profiles are intended for monitors with functional wide colour gamut (and not to fake it somehow).
 * run the run.bat for a quick set up with the recommended overall profile but not by flexibility, since the HLGfix is a more raw, worse, though may be better in particular use cases when other profiles mess-up things.
 * once you set a default profile of your choice through the menu (if you want) you must not run the app through the run.bat and the ShaderGlass.exe instead.
 * use "Ctrl+Up" for switching from first to last profile or "Ctrl+Down" for switching the other way (this can be changed in the menu, under "Processing" in the toolbar).
@@ -26,13 +29,14 @@ Overlay for running GPU shaders on top of Windows desktop.
 
 The Darker window higlight the mod being used (Full, borderlesswindow screen can be toggled with Ctrl+Shift+g).
 
-![screenshot](images/ExampleHLG.png)
+<img width="1841" height="877" alt="ExampleHLG" src="https://github.com/user-attachments/assets/cb084c05-4080-49f9-be13-509ba646396f" />
 
 ### Download
 
 ShaderGlass (v1.3.2, 1 Nov 2026)
 
 [https://github.com/Strangesurname/NewSkyHLG/releases/tag/1.0](https://github.com/Strangesurname/NewSkyHLG/releases/tag/1.0)
+
 
 <br/>
 
