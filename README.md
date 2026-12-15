@@ -1,12 +1,43 @@
 ![License](https://img.shields.io/github/license/mausimus/ShaderGlass?color=red) ![GitHub Stars](https://img.shields.io/github/stars/mausimus/ShaderGlass?color=yellow) ![Downloads](https://img.shields.io/github/downloads/mausimus/ShaderGlass/total) ![Latest Release](https://img.shields.io/github/release-date/mausimus/ShaderGlass?label=latest%20release&color=blue) ![Beta Release](https://img.shields.io/github/release-date-pre/mausimus/ShaderGlass?label=beta%20release&color=orange)
 
-## ShaderGlass
+## NewSkyHLG (based on ShaderGlass)
 
-Overlay for running GPU shaders on top of Windows desktop and Wine.
+Overlay for running GPU shaders on top of Windows desktop.
 
-### Features
+<br/>
 
-* applies shader effects on top of desktop, in a floating window or full-screen
+### New Features
+
+* while by default ShaderGlass applies shader effects on top of desktop, a new profile switching feature is added for easy management along your games an apps for any profile as long they are in the bundled Profiles folder and follows the numeral sequence and by a dot.
+* custom shaders for any, or if needed, eligible games (see [Nexusmods](https://www.nexusmods.com/profile/Strangesurname) for tailored profiles) supporting wide gamut screens (but not for that content at the same time) and with the main intention of incorpore HLG (a form of HDR) for games (I know what you are thinking, but as a filmmaker I encourage not to use it with some movies that instead of using tech, hide it, after all wen we close our eyes it would not be dark if it wasn't and this mod aims to value the eyelid purpose) since they have widely adopted the PQ HDR instead which not only demands a compatible screen but it have a misconception as fundament: even when we would measure the intensity of a light it have in nature a density conditioned by the distance to the sun, that a screen would never reach making our eyes stare at a bright-dark light it doesn't discard as naturally would, so staring instead to a brighter image which otherwise mimic that disposal enabling not so bright light to compare (and I mean that not seeing is still what makes nicer things stand up).
+
+### Practical Advise
+
+* run the run.bat for a quick set up with the recommended overall profile but not by flexibility, since the HLGfix is a more raw, worse, though may be better in particular use cases when other profiles mess-up things.
+* once you set a default profile of your choice through the menu (if you want) you must not run the app through the run.bat and the ShaderGlass.exe instead.
+* use "Ctrl+Up" for switching from first to last profile or "Ctrl+Down" for switching the other way (this can be changed in the menu, under "Processing" in the toolbar).
+* it will not start again after reaching first or last profile so I recommend keeping first 3 first and all the other upper in the scale.
+* if you make a custom profile and save it, you must restart the app for switching
+* manually loaded profiles must have the shader's folder along them so you would have to copy it there (and not crop or the sswitching will not work either)
+* once you set a default profile through the menu you must not run the app through the run .bat
+* I don't guarantee anything about how this behaves in other operating systems, feel free to try.
+
+### Screenshots
+
+The Darker window higlight the mod being used.
+
+![screenshot](images/NewSkyHLG.png)
+
+### Download
+
+ShaderGlass (v1.3.2, 1 Nov 2026)
+
+[https://github.com/Strangesurname/NewSkyHLG/releases/tag/1.0](https://github.com/Strangesurname/NewSkyHLG/releases/tag/1.0)
+
+<br/>
+
+### Original Features
+
 * built-in [RetroArch](https://github.com/libretro/RetroArch) shader library (1200+ shaders!) covering:
   * CRT monitor simulation
   * image upscaling
@@ -25,39 +56,7 @@ Overlay for running GPU shaders on top of Windows desktop and Wine.
 
 Check out [Online Manual](https://mausimus.github.io/ShaderGlass/MANUAL.html) for details.
 
-<br/>
-
-### Download
-
-Latest __stable__ release (v1.3.2, 1 Nov 2026):
-* desktop/window capture under Linux/Wine
-* shader search function
-* shader library update
-* new command line parameters for automation
-* minor enhancements
-
-[https://github.com/mausimus/ShaderGlass/releases/download/v1.3.2/ShaderGlass-1.3.2-win-x64.zip](https://github.com/mausimus/ShaderGlass/releases/download/v1.3.2/ShaderGlass-1.3.2-win-x64.zip)
-
-[Betas and older versions available here](https://github.com/mausimus/ShaderGlass/releases)
-
-<br/>
-
-[![Buy me a coffee!](images/ko-fi.png)](https://ko-fi.com/mausimus)
-
-<br/>
-
-### Get it on Steam!
-
-[![ShaderGlass on Steam](images/steam.png)](https://store.steampowered.com/app/3613770/ShaderGlass/)
-
-<br/>
-
-Black Frame Insertion (BFI) and Blur Busters' CRT Beam Simulator have been spun off
-into a new app [ShaderBeam](https://github.com/mausimus/ShaderBeam).
-
-<br/>
-
-### Requirements
+### Requirements for ShaderGlass
 
 * __Windows 10, version 2004__ (build 19041) or __Windows 11__
   * will work on version 1903 but in limited capacity (no Desktop Glass mode)
@@ -67,68 +66,7 @@ into a new app [ShaderBeam](https://github.com/mausimus/ShaderBeam).
 
 <br/>
 
-### Demo
-
-Click to view on YouTube
-
-[![ShaderGlass (YouTube)](https://img.youtube.com/vi/gWOcucS9_mg/maxresdefault.jpg)](https://www.youtube.com/watch?v=gWOcucS9_mg)
-
-### Screenshots
-
-ShaderGlass running over multiple applications on Windows 11 desktop.
-
-![screenshot](images/screen7.png)
-
-#### Desktop Glass mode
-
-In this mode a transparent floating window will apply a shader to anything behind it.
-Requires Windows 10 2004 - on 1903/1909 you will see only a black window if you switch to this mode.
-
-Wikipedia in Chrome processed by crt-geom shader which applies scanlines and CRT curvature.
-
-![screenshot](images/screen1.png)
-
-#### Window Clone mode
-
-When capture is fixed to a specific window it's easier to tune scaling to match the input
-and image can also be recaptured (screenshot/OBS etc.)
-
-##### FS-UAE
-
-Amiga version of [The Secret of Monkey Island (1990)](https://store.steampowered.com/app/32360/The_Secret_of_Monkey_Island_Special_Edition/)
-running in FS-UAE with crt-interlaced-halation shader applied.
-
-![screenshot](images/screen4.png)
-
-##### Altirra
-
-[Ninja (1986)](https://www.mobygames.com/game/ninja_) for the Atari XL
-running in Altirra with a TV-OUT simulation shader.
-
-![screenshot](images/screen5.png)
-
-##### Adventure Game Studio
-
-[The Crimson Diamond (2024)](https://store.steampowered.com/app/1098770/The_Crimson_Diamond/),
-a modern AGS game using HSM MegaBezel STD shader.
-
-![screenshot](images/screen3.png)
-
-##### DOSBox
-
-[Police Quest (1987)](https://store.steampowered.com/app/494740/Police_Quest_Collection/)
-with its massive half-EGA pixels, aspect-ratio corrected and post-processed using newpixie-crt shader.
-
-![screenshot](images/screen2.png)
-
-[Rick Dangerous (1989)](https://www.mobygames.com/game/rick-dangerous)
-with C64 monitor shader applied.
-
-![screenshot](images/screen6.png)
-
-<br/>
-
-### Instructions & Manual
+### ShaderGlass Instructions & Manual
 
 See [Online Manual](https://mausimus.github.io/ShaderGlass/MANUAL.html) for option explanations and Frequently Asked Questions.
 
