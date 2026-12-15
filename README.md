@@ -26,7 +26,7 @@ Overlay for running GPU shaders on top of Windows desktop.
 
 The Darker window higlight the mod being used.
 
-![screenshot](images/Example of HLG.png)
+[screenshot](images/ExampleHLG.png)
 
 ### Download
 
