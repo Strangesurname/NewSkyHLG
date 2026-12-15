@@ -13,7 +13,6 @@ Overlay for running GPU shaders on top of Windows desktop.
 
 ### Practical Advise
 
-
 * First of all, max out your screen's brightness or it would not work as intended, a VA monitor is recommended (oled would be better and CRT would be great) and around 300cd/m2; also avoid setting contrast in other than the most equilibrated (in hardware keep it high enough to not crush the very light grays into white), often the default setting except you know what you are doing.
 * "widegamut" profiles are intended for monitors with functional wide colour gamut (and not to fake it somehow).
 * run the run.bat for a quick set up with the recommended overall profile but not by flexibility, since the HLGfix is a more raw, worse, though may be better in particular use cases when other profiles mess-up things.
@@ -23,6 +22,7 @@ Overlay for running GPU shaders on top of Windows desktop.
 * if you make a custom profile and save it, you must restart the app for switching
 * manually loaded profiles must have the shader's folder along them so you would have to copy it there (and not crop or the sswitching will not work either)
 * once you set a default profile through the menu you must not run the app through the run .bat
+* I'm aware it could reduce detail in surfaces, but that hungry for information, that need for crispy differences may be an attempt for not see-ing greater things great, isn't that a difference; as the green pixel from the greenish, the great from the great?.
 * I don't guarantee anything about how this behaves in other operating systems, feel free to try.
 
 ### Screenshots
