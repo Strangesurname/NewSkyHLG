@@ -1,5 +1,3 @@
-![License](https://img.shields.io/github/license/mausimus/ShaderGlass?color=red) ![GitHub Stars](https://img.shields.io/github/stars/mausimus/ShaderGlass?color=yellow) ![Downloads](https://img.shields.io/github/downloads/mausimus/ShaderGlass/total) ![Latest Release](https://img.shields.io/github/release-date/mausimus/ShaderGlass?label=latest%20release&color=blue) ![Beta Release](https://img.shields.io/github/release-date-pre/mausimus/ShaderGlass?label=beta%20release&color=orange)
-
 ## NewSkyHLG (based on ShaderGlass)
 
 Overlay for running GPU shaders on top of Windows desktop.
@@ -13,8 +11,9 @@ Overlay for running GPU shaders on top of Windows desktop.
 
 ### Practical Advise
 
-* First of all, max out your screen's brightness or it would not work as intended, a VA monitor is recommended (oled would be better and CRT would be great) and around 300cd/m2; also avoid setting contrast in other than the most equilibrated (in hardware keep it high enough to not crush the very light grays into white), often the default setting except you know what you are doing
+* max out your screen's brightness or it would not work as intended, a VA monitor is recommended (oled would be better and CRT would be great) and around 300cd/m2; also avoid setting contrast in other than the most equilibrated (in hardware keep it high enough to not crush the very light grays into white), often the default setting except you know what you are doing
 * "widegamut" profiles are intended for monitors with functional wide colour gamut (and not to fake it somehow)
+* tailored profiles are only for known cases in which the included here are not enough.
 * run the run.bat for a quick set up with the recommended overall profile but not by flexibility, since the HLGfix is a more raw, worse, though may be better in particular use cases when other profiles mess-up things
 * it work with cloud gaming platforms
 * once you set a default profile of your choice through the menu (if you want) you must not run the app through the run.bat and the ShaderGlass.exe instead
