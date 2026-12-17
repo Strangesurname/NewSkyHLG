@@ -11,17 +11,16 @@ Overlay for running GPU shaders on top of Windows desktop.
 
 ### Practical Advise
 
-* max out your screen's brightness or it would not work as intended, a VA monitor is recommended (oled would be better and CRT would be great) and around 300cd/m2; also avoid setting contrast in other than the most equilibrated (in hardware keep it high enough to not crush the very light grays into white), often the default setting except you know what you are doing
+* it works with cloud gaming platforms like GeForce NOW (and consoles if you stream to a windows pc)
+* max out your screen's brightness or it would not work as intended, a VA monitor is recommended (CRT or oled would be better if brightness is not too high nor HDR mode is being used) and around 300cd/m2; also avoid setting contrast in other than the most equilibrated (in hardware keep it high enough to not crush the very light grays into white), often the default setting, except you know what you are doing
 * "widegamut" profiles are intended for monitors with functional wide colour gamut (and not to fake it somehow)
-* tailored profiles are only for known cases in which the included here are not enough.
+* tailored profiles are only for known cases in which the included here are not enough
 * run the run.bat for a quick set up with the recommended overall profile but not by flexibility, since the HLGfix is a more raw, worse, though may be better in particular use cases when other profiles mess-up things
-* it work with cloud gaming platforms
-* once you set a default profile of your choice through the menu (if you want) you must not run the app through the run.bat and the ShaderGlass.exe instead
+* once you set a default profile of your choice through the menu (if you want) you must not run the app through the run.bat, the ShaderGlass.exe instead
 * use "Ctrl+Up" for switching from first to last profile or "Ctrl+Down" for switching the other way (this can be changed in the menu, under "Processing" in the toolbar)
-* it will not start again after reaching first or last profile so I recommend keeping first 3 first and all the other upper in the scale
+* it will not start again after reaching first or last profile so I recommend keeping first the first and all the others upper in the scale
 * if you make a custom profile and save it, you must restart the app for switching
 * manually loaded profiles must have the shader's folder along them so you would have to copy it there (and not crop or the sswitching will not work either)
-* once you set a default profile through the menu you must not run the app through the run .bat
 * I'm aware it could reduce detail in surfaces, but that hungry for information, that need for crispy differences may be an attempt for not see-ing greater things great, isn't that a difference; as the green pixel from the greenish, the great from the great?
 * I don't guarantee anything about how this behaves in other operating systems, feel free to try
 
@@ -37,8 +36,13 @@ ShaderGlass (v1.3.2, 1 Nov 2026)
 
 [https://github.com/Strangesurname/NewSkyHLG/releases/tag/1.0](https://github.com/Strangesurname/NewSkyHLG/releases/tag/1.0)
 
+### ShaderGlass Instructions & Manual
+
+See [Online Manual](https://mausimus.github.io/ShaderGlass/MANUAL.html) for option explanations and Frequently Asked Questions.
 
 <br/>
+
+
 
 ### Original Features
 
@@ -67,14 +71,6 @@ Check out [Online Manual](https://mausimus.github.io/ShaderGlass/MANUAL.html) fo
   * Windows 11 allows the __removal of yellow border__ (see [FAQ](FAQ.md#windows-10) for tips on avoiding it on Windows 10)
 * DirectX 11-capable GPU
 * __Linux__: running under Wine/Proton is supported since 1.3 using ScreenCast+PipeWire for capture (clone mode only)
-
-<br/>
-
-### ShaderGlass Instructions & Manual
-
-See [Online Manual](https://mausimus.github.io/ShaderGlass/MANUAL.html) for option explanations and Frequently Asked Questions.
-
-<br/>
 
 ### Code
 
