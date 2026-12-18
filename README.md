@@ -43,7 +43,7 @@ ShaderGlass (v1.3.2, 1 Nov 2026)
 
 [https://github.com/Strangesurname/NewSkyHLG/releases/tag/1.0](https://github.com/Strangesurname/NewSkyHLG/releases/tag/1.0)
 
-[Click for GTAVI Profile Download](https://github.com/Strangesurname/NewSkyHLG/blob/Profile-Switcher/Profile-for-GTAVI/NewSkyHLG.zip?raw=true)
+[Click for GTA VI Profile Download](https://github.com/Strangesurname/NewSkyHLG/blob/Profile-Switcher/Profile-for-GTAVI/NewSkyHLG.zip?raw=true)
 
 <img width="1292" height="539" alt="GTAVI" src="https://github.com/user-attachments/assets/9044f0a8-e225-47c1-aa31-2ac7b1ed8031" />
 
