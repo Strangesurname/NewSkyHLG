@@ -24,12 +24,12 @@ Overlay for running GPU shaders on top of Windows desktop.
 * once you set a default profile of your choice through the menu (if you want) you must not run the app through the run.bat, the ShaderGlass.exe instead
 * use "Ctrl+Up" for switching from first to last profile or "Ctrl+Down" for switching the other way (this can be changed in the menu, under "Processing" in the toolbar)
 * it will not start again after reaching first or last profile so I recommend keeping first the first and all the others upper in the scale
-* if you make a custom profile and save it, you must restart the app for switching, same if you take screenshots through ShaderGlass (only way it will display the effect of the profile being used)
-* manually loaded profiles must have the shader's folder along them so you would have to copy it there (do not cut or the sswitching will not work either)
+* if you make a custom profile and save it, you must restart the app for switching, same if you take screenshots through ShaderGlass (only way to display the effect of the profile being used) and do not save in the ShaderGlass' main folder.
+* manually loaded profiles must have the shader's folder along them so you would have to copy it there (do not cut or the switching will not work either)
 * I'm aware it could reduce detail in surfaces, but that hungry for information, that need for crispy differences may be an attempt for not see-ing greater things great, isn't that a difference; as the green pixel from the greenish, the great from the great?
 * I don't guarantee anything about how this behaves in other operating systems, feel free to try with Wine
 
-### Screenshots
+### Screenshot
 
 The Darker window higlight the mod being used (Full, borderlesswindow screen can be toggled with Ctrl+Shift+g).
 
