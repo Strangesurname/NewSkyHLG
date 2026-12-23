@@ -31,9 +31,13 @@ Overlay for running GPU shaders on top of Windows desktop.
 
 ### Screenshot
 
-The Darker window higlight the mod being used (Full, borderlesswindow screen can be toggled with Ctrl+Shift+g).
+The Darker window higlight the mod being used (Full, borderless window screen can be toggled with Ctrl+Shift+g).
 
 <img width="1841" height="877" alt="ExampleHLG" src="https://github.com/user-attachments/assets/cb084c05-4080-49f9-be13-509ba646396f" />
+
+A frame from the film "Pastoral: to Die in the Country" demonstrating the relation between realism and photographic goals, as any photographic decision relies in a deviation from reality (even if none) that should not rely in technical issues, as long they aren't
+
+<img width="1274" height="934" alt="Pastoral" src="https://github.com/user-attachments/assets/eda93ec2-cfc5-4f07-aeb5-598371df84fb" />
 
 ### Requirements
 
@@ -49,8 +53,6 @@ ShaderGlass (v1.3.2, 1 Nov 2026)
 [https://github.com/Strangesurname/NewSkyHLG/releases/tag/1.0](https://github.com/Strangesurname/NewSkyHLG/releases/tag/1.0)
 
 [Click for GTA VI Profile Download](https://github.com/Strangesurname/NewSkyHLG/blob/Profile-Switcher/Profile-for-GTAVI/NewSkyHLG.zip?raw=true)
-
-<img width="1293" height="728" alt="GTAVI" src="https://github.com/user-attachments/assets/a36408ee-07d1-4b44-8bdc-91af3f9e84b4" />
 
 ### ShaderGlass Instructions & Manual
 
